@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF7F2;
+    color: #2C1820;
+  }
+
+  h1, h2, h3, .font-serif-heading {
+    font-family: var(--font-serif);
+  }
+
+  .font-data {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom Utilities for EVE Branding */
+.bg-eve-plum { background-color: #3B1238; }
+.bg-eve-plum-dark { background-color: #270B25; }
+.text-eve-plum { color: #3B1238; }
+.border-eve-plum { border-color: #3B1238; }
+
+.bg-eve-rose { background-color: #C87D8E; }
+.bg-eve-rose-light { background-color: #F7E9EC; }
+.text-eve-rose { color: #B86B7D; }
+.border-eve-rose { border-color: #C87D8E; }
+
+.bg-eve-ochre { background-color: #C57B26; }
+.bg-eve-ochre-light { background-color: #FDF4E7; }
+.text-eve-ochre { color: #C57B26; }
+
+.bg-eve-cream { background-color: #FAF7F2; }
+
+/* Unbound Sage Green space styling */
+.bg-unbound-sage { background-color: #3D634E; }
+.bg-unbound-sage-light { background-color: #EBF3EE; }
+.text-unbound-sage { color: #3D634E; }
+.border-unbound-sage { border-color: #3D634E; }
+
+/* Custom Keyframe Animations for Phase Rings */
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-ring-slow {
+  animation: ringRotate 40s linear infinite;
+}
+
+.animate-ring-reverse {
+  animation: ringRotate 60s linear infinite reverse;
+}
