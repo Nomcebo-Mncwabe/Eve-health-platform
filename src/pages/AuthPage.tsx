@@ -19,6 +19,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onLoginSuccess }) => {
   const [email, setEmail] = useState('amahle.dlamini@university.ac.za');
   const [password, setPassword] = useState('password123');
   const [confirmPassword, setConfirmPassword] = useState('password123');
+  const [rememberMe, setRememberMe] = useState(true);
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
 
   const handleLogin = (e: React.FormEvent) => {
@@ -57,16 +58,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onLoginSuccess }) => {
             <Sparkles className="w-6 h-6 text-[#C57B26]" />
           </div>
           <h1 className="font-serif text-2xl font-bold text-[#3B1238]">
-            {mode === 'login' && 'Welcome Back to EVE'}
+            {mode === 'login' && 'Welcome back to EVE'}
             {mode === 'signup' && 'Create Your EVE Account'}
             {mode === 'forgot' && 'Reset Password'}
             {mode === 'reset' && 'Set New Password'}
           </h1>
-          <p className="text-xs text-gray-600">
-            {mode === 'login' && 'Access your personalized learning progress & communities.'}
-            {mode === 'signup' && 'Join EVE’s evidence-based education platform.'}
-            {mode === 'forgot' && 'Enter your email to receive a password reset link.'}
-            {mode === 'reset' && 'Enter your new password below.'}
+          <p className="text-xs text-[#2C1820]/80 font-medium">
+            Continue your reproductive-health learning journey.
           </p>
         </div>
 
@@ -94,16 +92,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onLoginSuccess }) => {
             </div>
 
             <div className="space-y-1 text-xs">
-              <div className="flex items-center justify-between">
-                <label className="font-semibold text-[#3B1238]">Password</label>
-                <button
-                  type="button"
-                  onClick={() => setMode('forgot')}
-                  className="text-[11px] text-[#C57B26] hover:underline font-semibold"
-                >
-                  Forgot password?
-                </button>
-              </div>
+              <label className="font-semibold text-[#3B1238]">Password</label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <input
@@ -114,6 +103,25 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onLoginSuccess }) => {
                   className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-[#3B1238]"
                 />
               </div>
+            </div>
+
+            <div className="flex items-center justify-between text-xs pt-1">
+              <label className="flex items-center gap-2 text-gray-700 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="rounded border-gray-300 text-[#3B1238] focus:ring-[#3B1238]"
+                />
+                <span className="text-[#2C1820]/80 font-medium">Remember me</span>
+              </label>
+              <button
+                type="button"
+                onClick={() => setMode('forgot')}
+                className="text-[11px] text-[#C57B26] hover:underline font-semibold"
+              >
+                Forgot password?
+              </button>
             </div>
 
             <button
